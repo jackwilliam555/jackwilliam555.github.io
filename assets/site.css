@@ -32,9 +32,37 @@ body { overflow-wrap: break-word; }
 .language-toggle { height: 44px; font-size: 12px; }
 .menu-toggle { width: 44px; height: 44px; }
 html:not(.js) .language-toggle { display: none; }
-.profile-meta a { display: inline-flex; align-items: center; min-height: 36px; }
-.profile-meta { gap: 8px; }
-.profile-meta li { min-width: 0; }
+.profile-meta {
+    display: grid;
+    grid-auto-rows: minmax(44px, auto);
+    row-gap: 0;
+    align-items: stretch;
+}
+.profile-meta li {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    align-items: center;
+    min-width: 0;
+    min-height: 44px;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+}
+.profile-meta li > a,
+.profile-meta li > span:not(.icon) {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    line-height: 1.5;
+}
+.profile-meta .icon {
+    display: grid;
+    place-items: center;
+    justify-self: center;
+    width: 18px;
+    height: 18px;
+}
+.profile-meta .icon svg { display: block; width: 16px; height: 16px; }
 .profile-name { font-weight: 700; }
 .school-info p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .school-info .divider { display: none; }
@@ -84,7 +112,7 @@ html:not(.js) .language-toggle { display: none; }
     .page-layout { gap: 28px; padding-top: 28px; }
     .profile { column-gap: 22px; row-gap: 10px; }
     .profile-meta, .profile-actions { margin-top: 0; }
-    .profile-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; }
+    .profile-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
     .profile-meta li { font-size: 13px; gap: 7px; }
     .profile-role { font-size: 14px; }
     /* Navigation remains usable if JavaScript is unavailable. */
