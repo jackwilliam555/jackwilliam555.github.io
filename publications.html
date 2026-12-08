@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="王焱杰的论文与研究页面，整理可穿戴感知、运动信号处理与康复机构设计相关的研究方向及项目记录。"
+    >
+
+    <title>论文与研究 | 王焱杰</title>
+
+    <style>
+        :root {
+            --page-width: 1320px;
+            --sidebar-width: 250px;
+            --content-width: 840px;
+            --nav-height: 62px;
+
+            --background: #ffffff;
+            --card-background: #fbfbfc;
+            --card-inner: #f7f9fc;
+
+            --text: #172033;
+            --text-secondary: #49566a;
+            --muted: #687487;
+            --light-muted: #8b96a5;
+
+            --line: #e6e9ee;
+            --line-dark: #dce1e8;
+
+            --blue: #244a80;
+            --blue-soft: #eef4fb;
+
+            --shadow:
+                0 9px 26px rgba(32, 47, 68, 0.06);
+
+            --shadow-hover:
+                0 16px 38px rgba(32, 47, 68, 0.10);
+
+            --shadow-avatar:
+                0 7px 24px rgba(32, 47, 68, 0.12),
+                0 0 0 1px rgba(255, 255, 255, 0.85) inset;
+
+            --radius-small: 9px;
+            --radius-full: 9999px;
+
+            --transition:
+                0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+
+            color: var(--text);
+            background: var(--background);
+
+            font-family:
+                Inter,
+                "Microsoft YaHei",
+                "PingFang SC",
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            font-size: 16px;
+            line-height: 1.68;
+
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        body.lang-en .zh {
+            display: none !important;
+        }
+
+        body:not(.lang-en) .en {
+            display: none !important;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(
+                var(--page-width),
+                calc(100% - 40px)
+            );
+
+            margin: 0 auto;
+        }
+
+        /* 顶部导航栏 */
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            min-height: var(--nav-height);
+
+            background: rgba(255, 255, 255, 0.97);
+            border-bottom: 1px solid var(--line);
+
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .topbar-inner {
+            min-height: var(--nav-height);
+
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .brand {
+            flex: 0 0 auto;
+
+            color: var(--text);
+
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+
+            transition: color var(--transition);
+        }
+
+        .brand:hover {
+            color: var(--blue);
+        }
+
+        .main-nav {
+            flex: 1;
+        }
+
+        .nav-list {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+
+            list-style: none;
+        }
+
+        .nav-link {
+            min-height: 40px;
+
+            display: inline-flex;
+            align-items: center;
+
+            padding: 7px 13px;
+
+            color: #435064;
+            border-radius: 8px;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition:
+                color var(--transition),
+                background var(--transition);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--blue);
+            background: var(--blue-soft);
+        }
+
+        .language-toggle {
+            flex: 0 0 auto;
+
+            min-width: 44px;
+            height: 29px;
+
+            padding: 0 11px;
+
+            color: #3f4e63;
+            background: #ffffff;
+
+            border: 1px solid var(--line-dark);
+            border-radius: var(--radius-full);
+
+            box-shadow:
+                0 2px 8px rgba(32, 47, 68, 0.06);
+
+            font-size: 11px;
+            font-weight: 700;
+
+            transition:
+                color var(--transition),
+                border-color var(--transition),
+                box-shadow var(--transition);
+        }
+
+        .language-toggle:hover {
+            color: var(--blue);
+            border-color: #b9c8d9;
+
+            box-shadow:
+                0 4px 12px rgba(32, 47, 68, 0.09);
+        }
+
+        .menu-toggle {
+            display: none;
+
+            width: 38px;
+            height: 38px;
+
+            margin-left: auto;
+
+            color: var(--text);
+            background: #ffffff;
+
+            border: 1px solid var(--line-dark);
+            border-radius: var(--radius-small);
+
+            font-size: 18px;
+        }
+
+        /* 页面布局 */
+
+        .page-layout {
+            display: grid;
+
+            grid-template-columns:
+                var(--sidebar-width)
+                minmax(0, var(--content-width));
+
+            justify-content: center;
+            align-items: start;
+
+            gap: 60px;
+
+            padding: 40px 0 78px;
+        }
+
+        /* 左侧个人资料 */
+
+        .profile {
+            position: sticky;
+            top: calc(var(--nav-height) + 28px);
+        }
+
+        .avatar-wrap {
+            width: 182px;
+            height: 182px;
+
+            margin-bottom: 22px;
+            padding: 5px;
+
+            overflow: hidden;
+
+            background: #ffffff;
+            border-radius: 50%;
+
+            box-shadow: var(--shadow-avatar);
+
+            transition:
+                box-shadow var(--transition),
+                transform var(--transition);
+        }
+
+        .avatar-wrap:hover {
+            box-shadow:
+                0 10px 32px rgba(32, 47, 68, 0.17),
+                0 0 0 1px rgba(255, 255, 255, 0.92) inset;
+
+            transform: scale(1.012);
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            object-position: center;
+
+            background: #f0f4fa;
+            border-radius: 50%;
+        }
+
+        .avatar-fallback {
+            display: none;
+            place-items: center;
+
+            width: 100%;
+            height: 100%;
+
+            color: var(--blue);
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #eff5fc,
+                    #f9fbfd
+                );
+
+            border-radius: 50%;
+
+            font-size: 38px;
+            font-weight: 800;
+        }
+
+        .profile-name {
+            color: #273246;
+
+            font-size: 25px;
+            line-height: 1.03;
+        }
+
+        .profile-name span {
+            display: block;
+        }
+
+        .profile-role {
+            max-width: 220px;
+
+            margin-top: 11px;
+
+            color: #4f5c6e;
+
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .profile-meta {
+            display: grid;
+            gap: 12px;
+
+            margin-top: 23px;
+
+            list-style: none;
+        }
+
+        .profile-meta li {
+            display: grid;
+
+            grid-template-columns:
+                20px minmax(0, 1fr);
+
+            gap: 9px;
+            align-items: center;
+
+            color: #536071;
+
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .profile-meta .icon {
+            width: 17px;
+            height: 17px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: #111827;
+        }
+
+        .profile-meta .icon svg {
+            display: block;
+
+            width: 100%;
+            height: 100%;
+
+            fill: currentColor;
+        }
+
+        .profile-meta .icon-location {
+            width: 14px;
+            height: 17px;
+        }
+
+        .profile-meta .icon-link,
+        .profile-meta .icon-github {
+            width: 17px;
+            height: 17px;
+        }
+
+        .profile-meta .icon-envelope {
+            width: 17px;
+            height: 15px;
+        }
+
+        .profile-meta a {
+            overflow-wrap: anywhere;
+
+            transition: color var(--transition);
+        }
+
+        .profile-meta a:hover {
+            color: var(--blue);
+        }
+
+        .profile-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+
+            margin-top: 22px;
+        }
+
+        .button-outline {
+            min-height: 36px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 7px 13px;
+
+            color: var(--blue);
+            background: #ffffff;
+
+            border: 1px solid #ced8e5;
+            border-radius: 8px;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            transition:
+                color var(--transition),
+                background var(--transition),
+                border-color var(--transition),
+                transform var(--transition);
+        }
+
+        .button-outline:hover {
+            color: #ffffff;
+            background: var(--blue);
+            border-color: var(--blue);
+
+            transform: translateY(-1px);
+        }
+
+        /* 右侧内容 */
+
+        .content {
+            min-width: 0;
+            width: 100%;
+        }
+
+        .section + .section {
+            margin-top: 34px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+
+            margin-bottom: 19px;
+        }
+
+        .heading-icon {
+            flex: 0 0 39px;
+
+            width: 39px;
+            height: 39px;
+
+            display: grid;
+            place-items: center;
+
+            background: #fafafa;
+
+            border: 1px solid var(--line);
+            border-radius: 12px;
+
+            box-shadow:
+                0 4px 10px rgba(32, 47, 68, 0.045);
+
+            font-size: 17px;
+        }
+
+        .section-title {
+            flex: 0 0 auto;
+
+            color: var(--text);
+
+            font-size: 25px;
+            line-height: 1.2;
+        }
+
+        .heading-line {
+            flex: 1;
+            height: 1px;
+
+            background: var(--line);
+        }
+
+        /* 教育经历 */
+
+        .education-card {
+            padding: 25px 28px;
+
+            background: var(--card-background);
+
+            border: 1px solid var(--line-dark);
+            border-radius: 19px;
+
+            box-shadow: var(--shadow);
+        }
+
+        .education-header {
+            display: grid;
+
+            grid-template-columns:
+                76px minmax(0, 1fr);
+
+            gap: 19px;
+            align-items: center;
+        }
+
+        .school-logo {
+            width: 72px;
+            height: 72px;
+
+            display: grid;
+            place-items: center;
+
+            overflow: hidden;
+
+            color: var(--blue);
+            background: #ffffff;
+
+            border: 1px solid var(--line);
+            border-radius: 16px;
+
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .school-logo img {
+            width: 100%;
+            height: 100%;
+
+            padding: 7px;
+
+            object-fit: contain;
+        }
+
+        .school-logo .fallback {
+            display: none;
+            place-items: center;
+
+            width: 100%;
+            height: 100%;
+        }
+
+        .school-info h3 {
+            color: var(--text);
+
+            font-size: 20px;
+            line-height: 1.35;
+        }
+
+        .school-info p {
+            margin-top: 6px;
+
+            color: var(--muted);
+
+            font-size: 14px;
+        }
+
+        .divider {
+            display: inline-block;
+
+            margin: 0 10px;
+
+            color: #a1a9b4;
+        }
+
+        /* 学业数据 */
+
+        .stats-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 15px;
+
+            margin-top: 23px;
+        }
+
+        .stat-item {
+            min-height: 78px;
+
+            padding: 15px 17px;
+
+            background: var(--card-inner);
+
+            border: 1px solid var(--line);
+            border-radius: 13px;
+        }
+
+        .stat-item strong {
+            display: block;
+
+            color: #3b4657;
+
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .stat-item span {
+            display: block;
+
+            margin-top: 5px;
+
+            color: #566275;
+
+            font-size: 14px;
+        }
+
+        /* 主要课程 */
+
+        .course-area {
+            margin-top: 22px;
+            padding-top: 20px;
+
+            border-top: 1px solid var(--line);
+        }
+
+        .course-area h4 {
+            margin-bottom: 12px;
+
+            color: #394557;
+
+            font-size: 14px;
+        }
+
+        .course-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .course-tag {
+            padding: 6px 11px;
+
+            color: #586476;
+            background: #ffffff;
+
+            border: 1px solid var(--line);
+            border-radius: 8px;
+
+            font-size: 12px;
+
+            transition:
+                color var(--transition),
+                border-color var(--transition),
+                background var(--transition);
+        }
+
+        .course-tag:hover {
+            color: var(--blue);
+            background: var(--blue-soft);
+            border-color: #cedced;
+        }
+
+        /* 荣誉奖励 */
+
+        .award-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 15px;
+        }
+
+        .award-item {
+            min-height: 102px;
+
+            padding: 18px 20px;
+
+            background: var(--card-background);
+
+            border: 1px solid var(--line-dark);
+            border-radius: 16px;
+
+            transition:
+                transform var(--transition),
+                box-shadow var(--transition),
+                background var(--transition);
+        }
+
+        .award-item:hover {
+            background: #ffffff;
+
+            box-shadow: var(--shadow-hover);
+
+            transform: translateY(-3px);
+        }
+
+        .award-item h3 {
+            color: var(--text);
+
+            font-size: 16px;
+            line-height: 1.45;
+        }
+
+        .award-item p {
+            margin-top: 7px;
+
+            color: var(--muted);
+
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+        /* 邮箱提示 */
+
+        .toast {
+            position: fixed;
+
+            left: 50%;
+            bottom: 30px;
+            z-index: 3000;
+
+            width: max-content;
+            max-width: calc(100% - 30px);
+
+            padding: 12px 18px;
+
+            color: #ffffff;
+            background: rgba(23, 32, 51, 0.96);
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 12px 35px rgba(23, 32, 51, 0.25);
+
+            font-size: 13px;
+            text-align: center;
+
+            opacity: 0;
+            visibility: hidden;
+
+            transform: translate(-50%, 15px);
+
+            transition:
+                opacity 0.25s ease,
+                visibility 0.25s ease,
+                transform 0.25s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            visibility: visible;
+
+            transform: translate(-50%, 0);
+        }
+
+        footer {
+            padding: 24px 0 36px;
+
+            color: var(--light-muted);
+
+            border-top: 1px solid var(--line);
+
+            font-size: 11px;
+            text-align: center;
+        }
+
+        /* 中等尺寸电脑 */
+
+        @media
+        (min-width: 901px)
+        and (max-width: 1180px) {
+
+            :root {
+                --page-width: 1040px;
+                --sidebar-width: 220px;
+                --content-width: 730px;
+            }
+
+            .page-layout {
+                gap: 42px;
+            }
+
+            .avatar-wrap {
+                width: 164px;
+                height: 164px;
+            }
+
+            .profile-name {
+                font-size: 22px;
+            }
+
+            .profile-role {
+                font-size: 13px;
+            }
+
+            .profile-meta li {
+                font-size: 12px;
+            }
+
+            .section-title {
+                font-size: 22px;
+            }
+
+            .education-card {
+                padding: 22px 24px;
+            }
+
+            .award-item {
+                min-height: 88px;
+            }
+
+            .award-item h3 {
+                font-size: 14px;
+            }
+
+            .award-item p {
+                font-size: 12px;
+            }
+        }
+
+        /* 平板 */
+
+        @media (max-width: 900px) {
+            .main-nav {
+                position: fixed;
+
+                top: calc(var(--nav-height) + 8px);
+                left: 18px;
+                right: 18px;
+
+                display: none;
+
+                padding: 9px;
+
+                background: #ffffff;
+
+                border: 1px solid var(--line-dark);
+                border-radius: 12px;
+
+                box-shadow: var(--shadow-hover);
+            }
+
+            .main-nav.open {
+                display: block;
+            }
+
+            .nav-list {
+                display: grid;
+            }
+
+            .nav-link {
+                width: 100%;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .page-layout {
+                grid-template-columns: 1fr;
+
+                gap: 34px;
+
+                padding-top: 32px;
+            }
+
+            .profile {
+                position: static;
+
+                display: grid;
+
+                grid-template-columns:
+                    145px minmax(0, 1fr);
+
+                gap: 23px;
+                align-items: start;
+            }
+
+            .avatar-wrap {
+                width: 145px;
+                height: 145px;
+
+                margin: 0;
+            }
+
+            .profile-meta,
+            .profile-actions {
+                grid-column: 2;
+            }
+        }
+
+        /* 手机 */
+
+        @media (max-width: 650px) {
+            .container {
+                width: min(
+                    calc(100% - 26px),
+                    var(--page-width)
+                );
+            }
+
+            .topbar-inner {
+                gap: 10px;
+            }
+
+            .brand {
+                font-size: 15px;
+            }
+
+            .page-layout {
+                padding-top: 28px;
+            }
+
+            .profile {
+                grid-template-columns:
+                    94px minmax(0, 1fr);
+
+                gap: 16px;
+            }
+
+            .avatar-wrap {
+                width: 94px;
+                height: 94px;
+            }
+
+            .profile-name {
+                font-size: 19px;
+            }
+
+            .profile-role {
+                margin-top: 6px;
+
+                font-size: 12px;
+            }
+
+            .profile-meta,
+            .profile-actions {
+                grid-column: 1 / -1;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+
+            .heading-icon {
+                flex-basis: 34px;
+
+                width: 34px;
+                height: 34px;
+
+                font-size: 15px;
+            }
+
+            .education-card {
+                padding: 18px;
+            }
+
+            .education-header {
+                grid-template-columns:
+                    54px minmax(0, 1fr);
+
+                gap: 12px;
+            }
+
+            .school-logo {
+                width: 52px;
+                height: 52px;
+
+                border-radius: 12px;
+            }
+
+            .school-info h3 {
+                font-size: 16px;
+            }
+
+            .school-info p {
+                font-size: 11px;
+            }
+
+            .stats-grid,
+            .award-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-item,
+            .award-item {
+                min-height: auto;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .profile {
+                grid-template-columns:
+                    78px minmax(0, 1fr);
+            }
+
+            .avatar-wrap {
+                width: 78px;
+                height: 78px;
+            }
+
+            .education-header {
+                grid-template-columns: 1fr;
+            }
+
+            .divider {
+                display: none;
+            }
+
+            .school-info p > span {
+                display: block;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/site.css">
+    <link rel="stylesheet" href="assets/publications.css">
+    <link rel="canonical" href="https://jackwilliam555.github.io/publications.html">
+</head>
+
+<body data-title-zh="论文与研究 | 王焱杰" data-title-en="Publications &amp; Research | Yanjie Wang">
+    <a class="skip-link" href="#main-content"><span class="zh">跳到正文</span><span class="en">Skip to content</span></a>
+
+    <header class="topbar">
+
+        <div class="container topbar-inner">
+
+            <a
+                class="brand"
+                href="index.html"
+            >
+                王焱杰
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-controls="mainNav"
+                type="button"
+                aria-label="展开导航菜单"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+            <nav
+                class="main-nav"
+                id="mainNav"
+                aria-label="主导航"
+            >
+                <ul class="nav-list">
+
+                    <li>
+                        <a
+                            class="nav-link"
+                            href="news.html"
+                        >
+                            <span class="zh">动态</span>
+                            <span class="en">News</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            class="nav-link"
+                            href="index.html"
+                        >
+                            <span class="zh">教育</span>
+                            <span class="en">Education</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="nav-link active" href="publications.html" aria-current="page">
+                            <span class="zh">论文</span>
+                            <span class="en">Publications</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            class="nav-link"
+                            href="projects.html"
+                        >
+                            <span class="zh">项目</span>
+                            <span class="en">Projects</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            class="nav-link"
+                            href="life.html"
+                        >
+                            <span class="zh">生活</span>
+                            <span class="en">Life</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+
+            <button
+                class="language-toggle"
+                id="languageToggle"
+                type="button"
+                aria-label="切换中英文"
+            >
+                EN
+            </button>
+
+        </div>
+
+    </header>
+
+    <div class="container page-layout">
+
+        <aside class="profile">
+
+            <div class="avatar-wrap">
+
+                <img
+                    class="avatar"
+                    src="assets/images/avatar.webp"
+                    alt="王焱杰个人证件照"
+                    width="500"
+                    height="500"
+                    decoding="async"
+                    onerror="
+                        this.style.display='none';
+                        this.nextElementSibling.style.display='grid';
+                    "
+                >
+
+                <div class="avatar-fallback">
+                    WYJ
+                </div>
+
+            </div>
+
+            <div class="profile-main">
+
+                <p class="profile-name">
+                    <span>Yanjie</span>
+                    <span>Wang</span>
+                </p>
+
+                <p class="profile-role">
+
+                    <span class="zh">
+                        机械电子工程专业本科生<br>
+                        研究兴趣：可穿戴设备、机器人
+                    </span>
+
+                    <span class="en">
+                        Undergraduate Student in<br>
+                        Mechatronic Engineering
+                    </span>
+
+                </p>
+
+            </div>
+
+            <ul class="profile-meta">
+
+                <!-- 所在地 -->
+                <li>
+
+                    <span
+                        class="icon icon-location"
+                        aria-hidden="true"
+                    >
+                        <svg viewBox="0 0 384 512">
+                            <path d="M384 192c0 87.4-117 243-168.3 307.2-12.3 15.3-35.1 15.3-47.4 0C117 435 0 279.4 0 192 0 86 86 0 192 0s192 86 192 192zm-192 64a64 64 0 1 0 0-128 64 64 0 1 0 0 128z"/>
+                        </svg>
+                    </span>
+
+                    <span>
+                        <span class="zh">中国，武汉</span>
+                        <span class="en">Wuhan, China</span>
+                    </span>
+
+                </li>
+
+                <!-- 学校 -->
+                <li>
+
+                    <span
+                        class="icon"
+                        aria-hidden="true"
+                    >
+                        <svg viewBox="0 0 576 512">
+                            <path d="M288 0L0 128l48 21.3V384h32V163.6L288 256l288-128L288 0zm-112 236.4V336c0 44.2 50.1 80 112 80s112-35.8 112-80v-99.6L288 286.2 176 236.4z"/>
+                        </svg>
+                    </span>
+
+                    <span>
+                        <span class="zh">武汉体育学院</span>
+
+                        <span class="en">
+                            Wuhan Sports University
+                        </span>
+                    </span>
+
+                </li>
+
+                <!-- 个人主页 -->
+                <li>
+
+                    <span
+                        class="icon icon-link"
+                        aria-hidden="true"
+                    >
+                        <svg viewBox="0 0 512 512">
+                            <path d="M0 256C0 167.6 71.6 96 160 96h72c13.3 0 24 10.7 24 24s-10.7 24-24 24h-72C98.1 144 48 194.1 48 256s50.1 112 112 112h72c13.3 0 24 10.7 24 24s-10.7 24-24 24h-72C71.6 416 0 344.4 0 256zm192-24h128c13.3 0 24 10.7 24 24s-10.7 24-24 24H192c-13.3 0-24-10.7-24-24s10.7-24 24-24zM352 96h-72c-13.3 0-24-10.7-24-24s10.7-24 24-24h72c88.4 0 160 71.6 160 160s-71.6 160-160 160h-72c-13.3 0-24-10.7-24-24s10.7-24 24-24h72c61.9 0 112-50.1 112-112S413.9 96 352 96z"/>
+                        </svg>
+                    </span>
+
+                    <a href="index.html">
+                        <span class="zh">个人主页</span>
+                        <span class="en">Website</span>
+                    </a>
+
+                </li>
+
+                <!-- 电子邮箱 -->
+                <li>
+
+                    <span
+                        class="icon icon-envelope"
+                        aria-hidden="true"
+                    >
+                        <svg viewBox="0 0 512 512">
+                            <path d="M64 112c-8.8 0-16 7.2-16 16v22.1l172.5 141.4c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16h384c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64h384c35.3 0 64 28.7 64 64v256c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z"/>
+                        </svg>
+                    </span>
+
+                    <a
+                        class="email-link"
+                        href="mailto:1289423102@qq.com"
+                        title="发送邮件至 1289423102@qq.com"
+                    >
+                        <span class="zh">电子邮箱</span>
+                        <span class="en">Email</span>
+                    </a>
+
+                </li>
+
+                <!-- GitHub -->
+                <li>
+
+                    <span
+                        class="icon icon-github"
+                        aria-hidden="true"
+                    >
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297 24 5.67 18.627.297 12 .297z"/>
+                        </svg>
+                    </span>
+
+                    <a
+                        href="https://github.com/jackwilliam555"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        GitHub
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </aside>
+
+        <main class="content" id="main-content" tabindex="-1">
+            <div class="section-heading">
+                <div class="heading-icon" aria-hidden="true">📄</div>
+                <h1 class="section-title"><span class="zh">论文与研究</span><span class="en">Publications &amp; Research</span></h1>
+                <div class="heading-line"></div>
+            </div>
+
+            <section class="research-intro" aria-labelledby="research-intro-title">
+                <p class="research-eyebrow"><span class="zh">研究方向</span><span class="en">RESEARCH INTERESTS</span></p>
+                <h2 id="research-intro-title"><span class="zh">从运动感知到康复机构设计</span><span class="en">From motion sensing to rehabilitation mechanisms</span></h2>
+                <p class="research-lead"><span class="zh">围绕可穿戴设备、人体运动感知与机械结构设计，记录从传感器采集、信号处理到机构分析的学习与实践，探索工程技术在运动与康复场景中的应用。</span><span class="en">Exploring wearable devices, human motion sensing and mechanical design through sensor acquisition, signal processing and mechanism analysis, with an interest in sports and rehabilitation applications.</span></p>
+                <div class="research-tags">
+                    <span><span class="zh">可穿戴感知</span><span class="en">Wearable sensing</span></span>
+                    <span><span class="zh">运动信号处理</span><span class="en">Motion signal processing</span></span>
+                    <span><span class="zh">康复机构设计</span><span class="en">Rehabilitation mechanisms</span></span>
+                </div>
+                <div class="research-actions">
+                    <a class="button-outline research-primary" href="#research-work"><span class="zh">查看研究记录</span><span class="en">Explore research notes</span><span aria-hidden="true"> ↓</span></a>
+                    <a class="button-outline email-link" href="mailto:1289423102@qq.com" title="发送邮件至 1289423102@qq.com"><span class="zh">邮件交流</span><span class="en">Get in touch</span></a>
+                </div>
+            </section>
+
+            <section class="research-section" id="research-work" aria-labelledby="research-work-title">
+                <div class="research-section-heading">
+                    <h2 id="research-work-title"><span class="zh">研究方向与阶段性工作</span><span class="en">Research themes &amp; project notes</span></h2>
+                    <span class="research-count"><span class="zh">3 个方向</span><span class="en">3 themes</span></span>
+                </div>
+                <p class="research-note"><span class="zh">以下内容依据本站已有项目整理，属于项目研究记录，不代表已发表论文或经过同行评审的研究结论。</span><span class="en">The following summaries are based on projects documented on this site. They are project notes, not published papers or peer-reviewed findings.</span></p>
+
+                <article class="research-card">
+                    <div class="research-card-top"><span class="research-number" aria-hidden="true">01</span><span class="research-category"><span class="zh">可穿戴设备 · 运动感知</span><span class="en">Wearables · Motion sensing</span></span></div>
+                    <h3><span class="zh">多节点惯性姿态采集与人体运动捕捉</span><span class="en">Multi-node inertial sensing for human motion capture</span></h3>
+                    <p><span class="zh">围绕多节点惯性传感器系统，关注从原始数据采集到人体姿态重构的技术链路，梳理硬件节点、姿态解算与无线通信之间的关系。</span><span class="en">Examining the path from multi-node inertial data acquisition to human pose reconstruction, connecting hardware nodes, attitude estimation and wireless communication.</span></p>
+                    <dl class="research-details">
+                        <div><dt><span class="zh">研究问题</span><span class="en">Focus</span></dt><dd><span class="zh">传感器零偏、姿态解算与多节点数据传输如何协同处理。</span><span class="en">How sensor bias, attitude estimation and multi-node transmission fit together.</span></dd></div>
+                        <div><dt><span class="zh">技术记录</span><span class="en">Topics</span></dt><dd>IMU · STM32 · ICM20948 · EKF · ESP32</dd></div>
+                    </dl>
+                    <a class="research-link" href="projects.html#article-imu"><span class="zh">阅读项目技术记录</span><span class="en">Read the project notes</span><span aria-hidden="true"> →</span></a>
+                </article>
+
+                <article class="research-card">
+                    <div class="research-card-top"><span class="research-number" aria-hidden="true">02</span><span class="research-category"><span class="zh">生理信号 · 算法分析</span><span class="en">Physiological signals · Algorithms</span></span></div>
+                    <h3><span class="zh">加速度辅助的运动 PPG 心率估计</span><span class="en">Acceleration-assisted heart rate estimation from motion PPG</span></h3>
+                    <p><span class="zh">针对运动场景中的光电容积脉搏波信号，关注运动伪影对心率估计的影响，结合加速度信号梳理预处理、频谱分析和候选心率筛选流程。</span><span class="en">Studying how motion artifacts affect heart rate estimation from photoplethysmography, using acceleration signals to inform preprocessing, spectral analysis and candidate selection.</span></p>
+                    <dl class="research-details">
+                        <div><dt><span class="zh">研究问题</span><span class="en">Focus</span></dt><dd><span class="zh">如何识别运动干扰，并组织可复现的信号处理与分析流程。</span><span class="en">How to identify motion interference and organize a reproducible signal-analysis workflow.</span></dd></div>
+                        <div><dt><span class="zh">技术记录</span><span class="en">Topics</span></dt><dd>PPG · ACC · PPG-DaLiA · <span class="zh">滤波与频谱分析</span><span class="en">Filtering &amp; spectral analysis</span></dd></div>
+                    </dl>
+                    <a class="research-link" href="projects.html#article-ppg"><span class="zh">阅读信号处理记录</span><span class="en">Read the signal-processing notes</span><span aria-hidden="true"> →</span></a>
+                </article>
+
+                <article class="research-card">
+                    <div class="research-card-top"><span class="research-number" aria-hidden="true">03</span><span class="research-category"><span class="zh">机械设计 · 运动仿真</span><span class="en">Mechanical design · Simulation</span></span></div>
+                    <h3><span class="zh">单电机空间运动康复机构设计</span><span class="en">Single-motor spatial-motion rehabilitation mechanism</span></h3>
+                    <p><span class="zh">围绕康复训练中的复合运动需求，整理圆柱凸轮、偏心套筒与棘轮机构等结构方案，关注驱动方式、运动轨迹和机械结构之间的对应关系。</span><span class="en">Exploring compound-motion requirements in rehabilitation through cylindrical cams, eccentric sleeves and ratchet mechanisms, relating actuation to motion trajectories and structural design.</span></p>
+                    <dl class="research-details">
+                        <div><dt><span class="zh">研究问题</span><span class="en">Focus</span></dt><dd><span class="zh">如何通过机构组合实现目标运动，并利用建模和仿真分析运动特性。</span><span class="en">How mechanism combinations generate target motion and how modeling and simulation help analyze it.</span></dd></div>
+                        <div><dt><span class="zh">技术记录</span><span class="en">Topics</span></dt><dd>SolidWorks · MATLAB · <span class="zh">机构运动学</span><span class="en">Mechanism kinematics</span></dd></div>
+                    </dl>
+                    <a class="research-link" href="projects.html#article-mechanism"><span class="zh">阅读机构设计记录</span><span class="en">Read the mechanism-design notes</span><span aria-hidden="true"> →</span></a>
+                </article>
+            </section>
+
+            <section class="publication-note" aria-labelledby="publication-title">
+                <div class="publication-note-heading"><h2 id="publication-title"><span class="zh">正式论文题录</span><span class="en">Publication records</span></h2><span class="publication-status"><span class="zh">待补充</span><span class="en">To be added</span></span></div>
+                <p><span class="zh">正式论文的题目、作者、发表期刊或会议、年份与 DOI 信息将在核实后补充。现阶段可通过上方链接查看相关技术记录，也欢迎就研究方向与项目实践进行交流。</span><span class="en">Verified paper titles, authors, venues, years and DOI links will be added here when available. For now, the links above provide related technical notes. Discussion of research interests and project experience is welcome.</span></p>
+                <a class="research-link email-link" href="mailto:1289423102@qq.com">1289423102@qq.com <span aria-hidden="true">↗</span></a>
+            </section>
+        </main>
+
+    </div>
+
+    <footer>
+
+        <div class="container">
+            © <span id="year"></span>
+            王焱杰 · Hosted on GitHub Pages
+        </div>
+
+    </footer>
+
+    <script src="assets/site.js" defer></script>
+
+</body>
+</html>
+
