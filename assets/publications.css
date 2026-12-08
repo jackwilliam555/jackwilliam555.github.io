@@ -1,0 +1,51 @@
+/* Research records follow the existing blue-and-white academic page style. */
+.research-intro {
+    padding: 28px;
+    background: linear-gradient(145deg, #fbfcfd, #f3f7fc);
+    border: 1px solid var(--line-dark);
+    border-radius: 19px;
+    box-shadow: var(--shadow);
+}
+.research-eyebrow { color: var(--blue); font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+.research-intro h2 { margin-top: 12px; font-size: 26px; line-height: 1.5; }
+.research-lead { margin-top: 14px; color: var(--text-secondary); font-size: 15px; line-height: 1.9; }
+.research-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.research-tags > span { padding: 5px 11px; background: #fff; border: 1px solid #dbe4ef; border-radius: 8px; color: #495b72; font-size: 12px; }
+.research-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.research-actions a { font-size: 13px; gap: 8px; }
+.research-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+.research-primary:hover { background: #19385f; }
+.research-section { margin-top: 34px; }
+.research-section-heading, .publication-note-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.research-section-heading h2, .publication-note h2 { font-size: 19px; line-height: 1.5; }
+.research-count { margin-left: auto; color: var(--muted); font-size: 12px; }
+.research-note { margin: 12px 0 20px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.research-card { padding: 24px; border: 1px solid var(--line-dark); border-radius: 16px; background: var(--card-background); }
+.research-card + .research-card { margin-top: 16px; }
+.research-card-top { display: flex; align-items: center; gap: 12px; }
+.research-number { display: grid; place-items: center; width: 32px; height: 32px; flex: 0 0 32px; background: var(--blue-soft); border-radius: 9px; color: var(--blue); font-size: 12px; font-weight: 700; }
+.research-category { color: #5a687b; font-size: 12px; }
+.research-card h3 { margin-top: 16px; color: var(--text); font-size: 20px; line-height: 1.6; }
+.research-card > p { margin-top: 12px; font-size: 15px; line-height: 1.9; color: var(--text-secondary); }
+.research-details { display: grid; gap: 12px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+.research-details > div { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 12px; }
+.research-details dt { font-size: 13px; color: var(--text); font-weight: 600; }
+.research-details dd { font-size: 13px; line-height: 1.8; color: var(--muted); }
+.research-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 16px; color: var(--blue); font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.research-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.publication-note { margin-top: 30px; padding: 24px; background: #f7f9fc; border: 1px solid var(--line); border-radius: 16px; }
+.publication-status { padding: 3px 9px; border: 1px solid #d6dfec; border-radius: 999px; color: #56667c; background: #fff; font-size: 11px; }
+.publication-note p { margin-top: 12px; color: var(--text-secondary); font-size: 14px; line-height: 1.85; }
+
+@media (max-width: 650px) {
+    .research-intro { padding: 22px 18px; }
+    .research-intro h2 { font-size: 23px; }
+    .research-lead, .research-card > p { font-size: 15px; }
+    .research-card { padding: 20px 16px; }
+    .research-card h3 { font-size: 18px; }
+    .research-details > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .research-details dd { font-size: 14px; }
+    .publication-note { padding: 20px 16px; }
+    .research-section-heading h2 { font-size: 18px; }
+    .research-link { font-size: 14px; }
+}

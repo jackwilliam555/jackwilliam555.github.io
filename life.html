@@ -1051,9 +1051,12 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="assets/site.css">
+    <link rel="canonical" href="https://jackwilliam555.github.io/life.html">
 </head>
 
-<body>
+<body data-title-zh="生活记录 | 王焱杰" data-title-en="Life | Yanjie Wang">
+    <a class="skip-link" href="#main-content"><span class="zh">跳到正文</span><span class="en">Skip to content</span></a>
 
     <header class="topbar">
 
@@ -1069,6 +1072,7 @@
             <button
                 class="menu-toggle"
                 id="menuToggle"
+                aria-controls="mainNav"
                 type="button"
                 aria-label="展开导航菜单"
                 aria-expanded="false"
@@ -1079,6 +1083,7 @@
             <nav
                 class="main-nav"
                 id="mainNav"
+                aria-label="主导航"
             >
                 <ul class="nav-list">
 
@@ -1103,10 +1108,7 @@
                     </li>
 
                     <li>
-                        <a
-                            class="nav-link"
-                            href="publications.html"
-                        >
+                        <a class="nav-link" href="publications.html">
                             <span class="zh">论文</span>
                             <span class="en">Publications</span>
                         </a>
@@ -1157,7 +1159,7 @@
 
                 <img
                     class="avatar"
-                    src="assets/images/avatar.png"
+                    src="assets/images/avatar.webp"
                     alt="王焱杰个人证件照"
                     width="500"
                     height="500"
@@ -1176,10 +1178,10 @@
 
             <div class="profile-main">
 
-                <h1 class="profile-name">
+                <p class="profile-name">
                     <span>Yanjie</span>
                     <span>Wang</span>
-                </h1>
+                </p>
 
                 <p class="profile-role">
 
@@ -1265,11 +1267,9 @@
                     </span>
 
                     <a
-                        class="qq-mail-link"
-                        href="https://mail.qq.com/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title="打开QQ邮箱并复制邮箱地址"
+                        class="email-link"
+                        href="mailto:1289423102@qq.com"
+                        title="发送邮件至 1289423102@qq.com"
                     >
                         <span class="zh">电子邮箱</span>
                         <span class="en">Email</span>
@@ -1302,7 +1302,7 @@
 
         </aside>
 
-        <main class="content">
+        <main class="content" id="main-content" tabindex="-1">
 
             <section>
 
@@ -1385,7 +1385,7 @@
 
                             <img
                                 class="life-image"
-                                src="assets/images/life-01.jpg"
+                                src="assets/images/life-01.webp"
                                 alt="上海科技大学生物医学工程学院夏令营"
                                 width="1200"
                                 height="800"
@@ -1449,7 +1449,7 @@
 
                             <img
                                 class="life-image"
-                                src="assets/images/life-02.jpg"
+                                src="assets/images/life-02.webp"
                                 alt="中国国际大学生创新大赛国家级金奖"
                                 width="1200"
                                 height="800"
@@ -1518,7 +1518,7 @@
 
                             <img
                                 class="life-image"
-                                src="assets/images/life-03.jpg"
+                                src="assets/images/life-03.webp"
                                 alt="硬件焊接与系统调试"
                                 width="1200"
                                 height="800"
@@ -1582,7 +1582,7 @@
 
                             <img
                                 class="life-image"
-                                src="assets/images/life-04.jpg"
+                                src="assets/images/life-04.webp"
                                 alt="电路原理图与PCB设计"
                                 width="1200"
                                 height="800"
@@ -1646,7 +1646,7 @@
 
                             <img
                                 class="life-image"
-                                src="assets/images/life-05.jpg"
+                                src="assets/images/life-05.webp"
                                 alt="面包板搭建与功能测试"
                                 width="1200"
                                 height="800"
@@ -1710,7 +1710,7 @@
 
                             <img
                                 class="life-image"
-                                src="assets/images/life-06.jpg"
+                                src="assets/images/life-06.webp"
                                 alt="项目团队聚餐与交流"
                                 width="1200"
                                 height="800"
@@ -1784,296 +1784,8 @@
 
     </footer>
 
-    <div
-        class="toast"
-        id="emailToast"
-        role="status"
-        aria-live="polite"
-    >
-        <span class="zh">
-            QQ邮箱已打开，邮箱地址已复制：1289423102@qq.com
-        </span>
-
-        <span class="en">
-            QQ Mail opened. Email copied: 1289423102@qq.com
-        </span>
-    </div>
-
-    <script>
-        (function () {
-            "use strict";
-
-            const EMAIL_ADDRESS =
-                "1289423102@qq.com";
-
-            const body =
-                document.body;
-
-            const languageToggle =
-                document.getElementById(
-                    "languageToggle"
-                );
-
-            const menuToggle =
-                document.getElementById(
-                    "menuToggle"
-                );
-
-            const mainNav =
-                document.getElementById(
-                    "mainNav"
-                );
-
-            const yearElement =
-                document.getElementById(
-                    "year"
-                );
-
-            const emailToast =
-                document.getElementById(
-                    "emailToast"
-                );
-
-            let toastTimer = null;
-
-            document
-                .querySelectorAll(".qq-mail-link")
-                .forEach(function (link) {
-                    link.addEventListener(
-                        "click",
-                        copyEmailAddress
-                    );
-                });
-
-            function copyEmailAddress() {
-                if (
-                    navigator.clipboard &&
-                    window.isSecureContext
-                ) {
-                    navigator.clipboard
-                        .writeText(EMAIL_ADDRESS)
-                        .then(showEmailToast)
-                        .catch(fallbackCopyEmail);
-
-                    return;
-                }
-
-                fallbackCopyEmail();
-            }
-
-            function fallbackCopyEmail() {
-                const textarea =
-                    document.createElement(
-                        "textarea"
-                    );
-
-                textarea.value =
-                    EMAIL_ADDRESS;
-
-                textarea.setAttribute(
-                    "readonly",
-                    ""
-                );
-
-                textarea.style.position =
-                    "fixed";
-
-                textarea.style.left =
-                    "-9999px";
-
-                textarea.style.opacity =
-                    "0";
-
-                document.body.appendChild(
-                    textarea
-                );
-
-                textarea.focus();
-                textarea.select();
-
-                textarea.setSelectionRange(
-                    0,
-                    textarea.value.length
-                );
-
-                try {
-                    document.execCommand("copy");
-                    showEmailToast();
-                } catch (error) {
-                    console.warn(
-                        "邮箱地址复制失败：",
-                        error
-                    );
-                }
-
-                document.body.removeChild(
-                    textarea
-                );
-            }
-
-            function showEmailToast() {
-                if (!emailToast) {
-                    return;
-                }
-
-                emailToast.classList.add("show");
-
-                window.clearTimeout(toastTimer);
-
-                toastTimer =
-                    window.setTimeout(
-                        function () {
-                            emailToast.classList.remove(
-                                "show"
-                            );
-                        },
-                        3500
-                    );
-            }
-
-            let savedLanguage = "zh";
-
-            try {
-                savedLanguage =
-                    localStorage.getItem(
-                        "homepage-language"
-                    ) || "zh";
-            } catch (error) {
-                savedLanguage = "zh";
-            }
-
-            if (
-                savedLanguage === "en" &&
-                languageToggle
-            ) {
-                body.classList.add("lang-en");
-
-                document.documentElement.lang =
-                    "en";
-
-                languageToggle.textContent =
-                    "中";
-            }
-
-            if (languageToggle) {
-                languageToggle.addEventListener(
-                    "click",
-                    function () {
-                        const isEnglish =
-                            body.classList.toggle(
-                                "lang-en"
-                            );
-
-                        document.documentElement.lang =
-                            isEnglish
-                                ? "en"
-                                : "zh-CN";
-
-                        languageToggle.textContent =
-                            isEnglish
-                                ? "中"
-                                : "EN";
-
-                        try {
-                            localStorage.setItem(
-                                "homepage-language",
-                                isEnglish
-                                    ? "en"
-                                    : "zh"
-                            );
-                        } catch (error) {
-                            console.warn(
-                                "语言设置保存失败：",
-                                error
-                            );
-                        }
-                    }
-                );
-            }
-
-            if (
-                menuToggle &&
-                mainNav
-            ) {
-                menuToggle.addEventListener(
-                    "click",
-                    function () {
-                        const isOpen =
-                            mainNav.classList.toggle(
-                                "open"
-                            );
-
-                        menuToggle.setAttribute(
-                            "aria-expanded",
-                            String(isOpen)
-                        );
-
-                        menuToggle.textContent =
-                            isOpen
-                                ? "×"
-                                : "☰";
-                    }
-                );
-
-                document
-                    .querySelectorAll(".nav-link")
-                    .forEach(function (link) {
-                        link.addEventListener(
-                            "click",
-                            closeMobileMenu
-                        );
-                    });
-
-                document.addEventListener(
-                    "click",
-                    function (event) {
-                        const clickedNav =
-                            mainNav.contains(
-                                event.target
-                            );
-
-                        const clickedMenu =
-                            menuToggle.contains(
-                                event.target
-                            );
-
-                        if (
-                            !clickedNav &&
-                            !clickedMenu &&
-                            mainNav.classList.contains(
-                                "open"
-                            )
-                        ) {
-                            closeMobileMenu();
-                        }
-                    }
-                );
-            }
-
-            function closeMobileMenu() {
-                if (
-                    !mainNav ||
-                    !menuToggle
-                ) {
-                    return;
-                }
-
-                mainNav.classList.remove("open");
-
-                menuToggle.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
-
-                menuToggle.textContent = "☰";
-            }
-
-            if (yearElement) {
-                yearElement.textContent =
-                    new Date().getFullYear();
-            }
-        })();
-    </script>
+    <script src="assets/site.js" defer></script>
 
 </body>
 </html>
+

@@ -1,0 +1,156 @@
+/* Shared refinements; each page keeps its original palette and card design. */
+html {
+    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body { overflow-wrap: break-word; }
+
+:focus-visible {
+    outline: 3px solid var(--blue, #244a80);
+    outline-offset: 4px;
+}
+
+.skip-link {
+    position: fixed;
+    top: 8px;
+    left: 16px;
+    z-index: 4000;
+    padding: 10px 16px;
+    color: #fff;
+    background: #244a80;
+    border-radius: 8px;
+    transform: translateY(-160%);
+}
+
+.skip-link:focus { transform: translateY(0); }
+.content:focus { outline: none; }
+.content, .profile-main, .article-column, .blog-sidebar, .school-info { min-width: 0; }
+.section-title { flex-shrink: 1; line-height: 1.4; }
+.heading-line { min-width: 20px; }
+.nav-link, .button-outline, .language-toggle, .menu-toggle { min-height: 44px; }
+.language-toggle { height: 44px; font-size: 12px; }
+.menu-toggle { width: 44px; height: 44px; }
+html:not(.js) .language-toggle { display: none; }
+.profile-meta a { display: inline-flex; align-items: center; min-height: 36px; }
+.profile-meta { gap: 8px; }
+.profile-meta li { min-width: 0; }
+.profile-name { font-weight: 700; }
+.school-info p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.school-info .divider { display: none; }
+.stat-item > strong span { margin: 0; color: inherit; }
+.stat-item > span { font-variant-numeric: tabular-nums; }
+.page-heading { margin-bottom: 20px; }
+.page-heading p { color: var(--muted); margin-top: 6px; font-size: 14px; }
+.article-title { overflow-wrap: anywhere; }
+.article-details summary { min-height: 44px; }
+.article-body { font-size: 15px; line-height: 1.85; }
+.article-meta, .life-card-meta, footer { color: #657186; font-size: 12px; }
+.category-button, .quick-keyword, .hot-tag, .sidebar-category-button { min-height: 44px; font-size: 12px; }
+.category-bar { scrollbar-width: thin; padding: 8px; }
+.clear-search { width: 44px; height: 44px; right: 0; }
+.search-input { font-size: 16px; padding-right: 48px; }
+.search-result { min-height: 24px; }
+.reset-filters { margin-top: 16px; cursor: pointer; }
+.life-card p { font-size: 14px; }
+.life-image { background: #eef3f8; }
+.toast { bottom: max(24px, env(safe-area-inset-bottom)); }
+
+/* Keep the desktop three-column article view only where it has enough room. */
+@media (max-width: 1180px) {
+    .blog-layout { grid-template-columns: minmax(0, 1fr); }
+    .blog-sidebar {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+    .sidebar-card { margin: 0; }
+}
+
+@media (max-width: 900px) {
+    .container { width: calc(100% - 40px); }
+    .topbar-inner { gap: 12px; }
+    .main-nav {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 20px;
+        right: 20px;
+        max-height: calc(100dvh - 90px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+    .nav-link { padding: 11px 14px; }
+    .page-layout { gap: 28px; padding-top: 28px; }
+    .profile { column-gap: 22px; row-gap: 10px; }
+    .profile-meta, .profile-actions { margin-top: 0; }
+    .profile-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; }
+    .profile-meta li { font-size: 13px; gap: 7px; }
+    .profile-role { font-size: 14px; }
+    /* Navigation remains usable if JavaScript is unavailable. */
+    html:not(.js) .topbar-inner { flex-wrap: wrap; padding-block: 10px; }
+    html:not(.js) .main-nav { position: static; display: block; flex-basis: 100%; }
+    html:not(.js) .nav-list { display: flex; flex-wrap: wrap; }
+    html:not(.js) .menu-toggle, html:not(.js) .language-toggle { display: none; }
+}
+
+@media (max-width: 650px) {
+    .container { width: calc(100% - 32px); }
+    .main-nav { left: 16px; right: 16px; }
+    .page-layout { padding-top: 24px; padding-bottom: 48px; }
+    .profile { grid-template-columns: 84px minmax(0, 1fr); gap: 14px 16px; }
+    .avatar-wrap { width: 84px; height: 84px; padding: 3px; }
+    .profile-name { font-size: 21px; line-height: 1.3; }
+    .profile-name span { display: inline; }
+    .profile-role { font-size: 13px; line-height: 1.6; }
+    .profile-meta { padding-top: 12px; border-top: 1px solid var(--line); }
+    .profile-meta a { min-height: 44px; }
+    .profile-meta li { font-size: 12px; }
+    .profile-meta li:has(a[href^="mailto:"]) { grid-column: 1 / -1; }
+    .profile-actions { gap: 10px; }
+    .button-outline { font-size: 13px; }
+    .section-heading { gap: 10px; margin-bottom: 16px; }
+    .section-title { font-size: 21px; }
+    .education-card { padding: 18px 16px; }
+    .school-info p { font-size: 13px; }
+    .stats-grid { gap: 8px; margin-top: 18px; }
+    .stat-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; }
+    .stat-item > span { margin-top: 0; white-space: nowrap; }
+    .stat-item strong, .stat-item span { font-size: 13px; }
+    .course-tag { font-size: 13px; }
+    .award-grid { gap: 12px; }
+    .award-item { padding: 16px; }
+    .award-item h3 { font-size: 16px; }
+    .award-item p { font-size: 14px; }
+    .search-section { padding: 14px; }
+    .search-row { grid-template-columns: minmax(0, 1fr) 76px; }
+    .search-button { min-width: 0; padding-inline: 10px; }
+    .article-main, .article-body { padding: 18px 16px; }
+    .article-title { font-size: 18px; line-height: 1.6; }
+    .article-summary, .article-body { font-size: 15px; line-height: 1.85; }
+    .article-meta { gap: 8px 14px; }
+    .life-intro p, .life-card p, .news-intro p, .news-description { font-size: 14px; line-height: 1.85; }
+    .life-card-body { padding: 18px; }
+    .life-card-meta { font-size: 12px; }
+    .blog-sidebar { grid-template-columns: minmax(0, 1fr); }
+    footer { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 380px) {
+    .profile { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; }
+    .avatar-wrap { width: 72px; height: 72px; }
+    .profile-meta { grid-template-columns: minmax(0, 1fr); }
+    .profile-name { font-size: 19px; }
+    .education-header { grid-template-columns: 48px minmax(0, 1fr); }
+    .school-logo { width: 44px; height: 44px; }
+}
+
+@media (hover: none) {
+    .award-item:hover, .life-card:hover, .avatar-wrap:hover { transform: none; }
+    .life-card:hover .life-image { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
